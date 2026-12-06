@@ -129,6 +129,23 @@ Frontend URL:
 
 http://localhost:5173
 
+
+### One-Click Launcher (Windows)
+
+After completing the backend and frontend dependency installation:
+
+1. Open the SmartClass-AI project folder.
+2. Double-click `Start-SmartClass.bat`.
+3. Wait for the backend and frontend servers to start.
+4. The dashboard will automatically open in your default browser.
+
+Keep both server terminal windows open while using the application.
+
+To stop the application, press Ctrl+C in both server terminals.
+
+The launcher requires Python 3.12, Node.js, and all project dependencies to be installed. Ensure ports 8000 and 5173 are available before launching.
+
+
 Keep both servers running while using the application.
 
 ## API Endpoints
