@@ -54,7 +54,7 @@ The current implementation operates in simulation mode, allowing the software to
 Virtual Sensor Inputs
         |
         v
-React Dashboard
+React Dashboardents.txt
         |
         v
 FastAPI Backend
@@ -82,7 +82,7 @@ These results are based on the current synthetic dataset and model evaluation.
 
 ### Prerequisites
 
-- Python 3.12
+- Python 3.12uirements.txt
 - Node.js 24
 - npm
 - Git
@@ -98,7 +98,7 @@ py -3.12 -m venv backend/.venv
 Install the required dependencies.
 
 ```powershell
-.\backend\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt
+.\backend\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
 Start the backend server.
