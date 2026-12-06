@@ -12,7 +12,7 @@ import {
 } from "recharts";
 import "./App.css";
 
-const API = "http://127.0.0.1:8000";
+const API = import.meta.env.DEV ? "http://127.0.0.1:8000" : "";
 
 function App() {
   const [reading, setReading] = useState({
@@ -167,6 +167,12 @@ function applyPreset(type) {
       ]);
 
       setPrediction(pred.data);
+
+setBaseline(Number(power));
+
+setOptimized(
+  Math.max(0, Number(pred.data.predictions.linear_regression_w))
+);
       setAnomaly(alert.data);
       setOnline(true);
     } catch {
@@ -563,7 +569,7 @@ const annualCost = monthlyCost * 12;
 
 <section className="panel analytics" id="savings">
   <h2>Energy & Cost Savings Estimator</h2>
-  <p>Estimate potential savings from classroom energy optimization.</p>
+  <p>Compare simulated power with AI-predicted reference power. Values update after AI analysis and can also be adjusted manually.</p>
 
   <div className="fields">
     <label>
@@ -576,7 +582,7 @@ const annualCost = monthlyCost * 12;
     </label>
 
     <label>
-      Optimized Power (W)
+      Reference Power (W)
       <input type="number" min="0"
         value={optimized}
         onChange={e => setOptimized(

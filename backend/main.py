@@ -1,4 +1,6 @@
-
+import sys
+from pathlib import Path
+from fastapi.staticfiles import StaticFiles
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
@@ -39,7 +41,7 @@ class ClassroomInput(BaseModel):
 class AnomalyInput(ClassroomInput):
     power_w: float = Field(ge=0)
 
-@app.get("/")
+@app.get("/api")
 def home():
     return {
         "project": "SmartClass AI",
@@ -87,3 +89,15 @@ def anomaly(reading: AnomalyInput):
     power = data.pop("power_w")
 
     return detect_anomaly(data, power)
+# Serve the React frontend
+if getattr(sys, "frozen", False):
+    FRONTEND_DIR = Path(sys._MEIPASS) / "frontend_dist"
+else:
+    FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend" / "dist"
+
+if FRONTEND_DIR.is_dir():
+    app.mount(
+        "/",
+        StaticFiles(directory=str(FRONTEND_DIR), html=True),
+        name="ui"
+    )

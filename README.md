@@ -198,3 +198,48 @@ The project aims to support efficient energy utilization and reduce unnecessary 
 Vellore Institute of Technology, Chennai
 
 Multidisciplinary Project (MDP)
+## Standalone Windows Application
+
+SmartClass AI is available as a standalone Windows executable.
+
+### Running the Application
+
+1. Obtain SmartClass-AI.exe.
+2. Double-click the executable.
+3. The dashboard opens automatically in the default browser.
+4. Keep the console window open while using the application.
+
+Local URL: http://127.0.0.1:8001
+
+Python and Node.js installations are not required to run the packaged application.
+
+### Building the Executable
+
+From the project root, run:
+
+```powershell
+cd frontend
+npm.cmd ci
+npm.cmd run build
+cd ..
+.\backend\.venv\Scripts\python.exe -m pip install pyinstaller
+.\backend\.venv\Scripts\python.exe -m PyInstaller --noconfirm --clean SmartClass-AI.spec
+```
+
+The executable is generated inside the dist folder.
+Building requires the existing Python and Node.js development environment.
+
+### Dynamic Energy Savings
+
+The savings estimator compares simulated power consumption
+with the Linear Regression reference prediction.
+
+Savings are recalculated after running AI analysis.
+Users can also manually adjust the calculation parameters.
+
+### Current Limitations
+
+- Uses synthetic classroom data.
+- Energy savings are hypothetical estimates.
+- Physical ESP32 and sensor integration is pending.
+- Standalone portability testing on other Windows devices is pending.
